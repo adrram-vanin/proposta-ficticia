@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proposta Bariloche | Celebração de Formatura</title>
+
+  <style>
+    :root {
+      --azul-marinho: #07142f;
+      --azul-escuro: #0d2452;
+      --azul-medio: #1f5f99;
+      --azul-claro: #8ecaff;
+      --branco: #ffffff;
+      --cinza: #e7edf5;
+      --dourado: #d7b46a;
+      --verde: #4ccf8a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--azul-marinho);
+      color: var(--branco);
+      line-height: 1.6;
+    }
+
+    header {
+      min-height: 100vh;
+      background:
+        linear-gradient(rgba(7,20,47,0.72), rgba(7,20,47,0.95)),
+        url("https://images.unsplash.com/photo-1580137189272-c9379f8864fd?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      padding: 60px 8%;
+    }
+
+    .hero {
+      max-width: 720px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 16px;
+      border: 1px solid var(--azul-claro);
+      border-radius: 999px;
+      color: var(--azul-claro);
+      margin-bottom: 24px;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 6vw, 5.4rem);
+      line-height: 1;
+      margin-bottom: 24px;
+    }
+
+    h1 span {
+      color: var(--azul-claro);
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 620px;
+      margin-bottom: 32px;
+      color: var(--cinza);
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--azul-claro);
+      color: var(--azul-marinho);
+      padding: 14px 24px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+    }
+
+    section {
+      padding: 70px 8%;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 28px;
+      color: var(--azul-claro);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    .card h3 {
+      margin-bottom: 12px;
+      color: var(--branco);
+    }
+
+    .card p, .card li {
+      color: var(--cinza);
+    }
+
+    .highlight {
+      color: var(--dourado);
+      font-weight: bold;
+    }
+
+    .itinerary {
+      display: grid;
+      gap: 18px;
+    }
+
+    .day {
+      background: linear-gradient(135deg, rgba(31,95,153,0.35), rgba(255,255,255,0.05));
+      border-left: 4px solid var(--azul-claro);
+      padding: 22px;
+      border-radius: 14px;
+    }
+
+    .day h3 {
+      margin-bottom: 8px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(255,255,255,0.06);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      text-align: left;
+    }
+
+    th {
+      color: var(--azul-claro);
+    }
+
+    .total {
+      font-size: 1.6rem;
+      color: var(--verde);
+      font-weight: bold;
+    }
+
+    .addons button {
+      width: 100%;
+      margin-top: 12px;
+      background: transparent;
+      color: var(--branco);
+      border: 1px solid var(--azul-claro);
+      padding: 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .addons button.active {
+      background: var(--azul-claro);
+      color: var(--azul-marinho);
+      font-weight: bold;
+    }
+
+    .summary {
+      background: linear-gradient(135deg, var(--azul-escuro), var(--azul-marinho));
+      border: 1px solid rgba(142,202,255,0.35);
+      border-radius: 20px;
+      padding: 28px;
+      margin-top: 30px;
+    }
+
+    footer {
+      padding: 40px 8%;
+      background: #030914;
+      color: var(--cinza);
+      text-align: center;
+    }
+
+    @media (max-width: 700px) {
+      header {
+        padding: 40px 6%;
+      }
+
+      section {
+        padding: 50px 6%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="hero">
+    <div class="tag">Proposta personalizada</div>
+    <h1>Bariloche para celebrar a <span>formatura</span></h1>
+    <p>
+      Uma experiência de 6 dias pensada para Ana e Bruno: paisagens marcantes,
+      gastronomia local, bons registros para redes sociais e equilíbrio entre
+      conforto e custo-benefício.
+    </p>
+    <a href="#valores" class="btn">Ver proposta</a>
+  </div>
+</header>
+
+<section>
+  <h2 class="section-title">Resumo da viagem</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Destino</h3>
+      <p>Bariloche, Argentina</p>
+    </div>
+    <div class="card">
+      <h3>Origem</h3>
+      <p>Porto Alegre, RS</p>
+    </div>
+    <div class="card">
+      <h3>Período</h3>
+      <p>13 a 18 de julho de 2026</p>
+    </div>
+    <div class="card">
+      <h3>Duração</h3>
+      <p>6 dias / 5 noites</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Experiência proposta</h2>
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1580137189272-c9379f8864fd?auto=format&fit=crop&w=900&q=80" alt="Paisagem de Bariloche">
+    <img src="https://images.unsplash.com/photo-1601918774946-25832a4be0d6?auto=format&fit=crop&w=900&q=80" alt="Montanhas e lago">
+    <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=80" alt="Paisagem de inverno">
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Roteiro sugerido</h2>
+  <div class="itinerary">
+    <div class="day">
+      <h3>Dia 1 — Chegada em Bariloche</h3>
+      <p>Voo saindo de Porto Alegre, conexão em Buenos Aires, traslado ao hotel e noite livre no Centro Cívico.</p>
+    </div>
+    <div class="day">
+      <h3>Dia 2 — Circuito Chico e Cerro Campanário</h3>
+      <p>Passeio panorâmico com guia local, paradas para fotos e vista para o Lago Nahuel Huapi.</p>
+    </div>
+    <div class="day">
+      <h3>Dia 3 — Dia livre</h3>
+      <p>Tempo para cafeterias, chocolaterias, compras e passeios opcionais.</p>
+    </div>
+    <div class="day">
+      <h3>Dia 4 — Cerro Catedral</h3>
+      <p>Transporte ida e volta para uma das regiões mais conhecidas de Bariloche.</p>
+    </div>
+    <div class="day">
+      <h3>Dia 5 — Experiência gastronômica</h3>
+      <p>Jantar de despedida com culinária patagônica.</p>
+    </div>
+    <div class="day">
+      <h3>Dia 6 — Retorno</h3>
+      <p>Check-out, traslado ao aeroporto e retorno para Porto Alegre.</p>
+    </div>
+  </div>
+</section>
+
+<section id="valores">
+  <h2 class="section-title">Investimento estimado</h2>
+
+  <table>
+    <tr>
+      <th>Item</th>
+      <th>Valor por pessoa</th>
+    </tr>
+    <tr>
+      <td>Passagens aéreas</td>
+      <td>R$ 2.150</td>
+    </tr>
+    <tr>
+      <td>Hospedagem — 5 noites</td>
+      <td>R$ 1.200</td>
+    </tr>
+    <tr>
+      <td>Traslados</td>
+      <td>R$ 180</td>
+    </tr>
+    <tr>
+      <td>Passeios incluídos</td>
+      <td>R$ 650</td>
+    </tr>
+    <tr>
+      <td>Seguro viagem</td>
+      <td>R$ 160</td>
+    </tr>
+    <tr>
+      <td>Taxas e encargos</td>
+      <td>R$ 250</td>
+    </tr>
+  </table>
+
+  <div class="summary">
+    <p>Total base por pessoa:</p>
+    <p class="total" id="totalPessoa">R$ 4.590</p>
+    <p>Total base para o casal:</p>
+    <p class="total" id="totalCasal">R$ 9.180</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Personalize a experiência</h2>
+
+  <div class="grid addons">
+    <div class="card">
+      <h3>Hotel 4 estrelas</h3>
+      <p>Mais conforto e estrutura.</p>
+      <button onclick="toggleAddon(this, 650)">Adicionar + R$ 650 por pessoa</button>
+    </div>
+
+    <div class="card">
+      <h3>Sessão fotográfica</h3>
+      <p>Registro profissional da celebração.</p>
+      <button onclick="toggleAddon(this, 240)">Adicionar + R$ 480 por casal</button>
+    </div>
+
+    <div class="card">
+      <h3>Navegação no Lago Nahuel Huapi</h3>
+      <p>Experiência visual marcante.</p>
+      <button onclick="toggleAddon(this, 320)">Adicionar + R$ 320 por pessoa</button>
+    </div>
+
+    <div class="card">
+      <h3>Jantar romântico premium</h3>
+      <p>Experiência gastronômica especial.</p>
+      <button onclick="toggleAddon(this, 250)">Adicionar + R$ 250 por pessoa</button>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Condições comerciais</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Pagamento</h3>
+      <p>Parcelamento em até 10x sem juros no cartão.</p>
+    </div>
+    <div class="card">
+      <h3>Reserva</h3>
+      <p>Mediante sinal de 20% do valor total.</p>
+    </div>
+    <div class="card">
+      <h3>Seguro viagem</h3>
+      <p>Incluído no pacote base.</p>
+    </div>
+    <div class="card">
+      <h3>Observação</h3>
+      <p>Valores sujeitos à disponibilidade no momento da emissão.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Proposta fictícia criada para demonstração de uso estratégico de IA no setor de turismo.</p>
+</footer>
+
+<script>
+  let basePessoa = 4590;
+  let adicionais = 0;
+
+  function formatar(valor) {
+    return valor.toLocaleString("pt-BR", {
+      style: "currency",
+      currency: "BRL"
+    });
+  }
+
+  function toggleAddon(botao, valorPessoa) {
+    if (botao.classList.contains("active")) {
+      botao.classList.remove("active");
+      adicionais -= valorPessoa;
+      botao.textContent = botao.textContent.replace("Remover", "Adicionar");
+    } else {
+      botao.classList.add("active");
+      adicionais += valorPessoa;
+      botao.textContent = botao.textContent.replace("Adicionar", "Remover");
+    }
+
+    atualizarValores();
+  }
+
+  function atualizarValores() {
+    const totalPessoa = basePessoa + adicionais;
+    const totalCasal = totalPessoa * 2;
+
+    document.getElementById("totalPessoa").textContent = formatar(totalPessoa);
+    document.getElementById("totalCasal").textContent = formatar(totalCasal);
+  }
+</script>
+
+</body>
+</html>
